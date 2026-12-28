@@ -1,0 +1,109 @@
+#options{gap:.42em;align-items:stretch}
+#myTown,#cityClaim,.openShelf{font-size:clamp(14px,2.1vmin,26px);border:1.6px solid #fff4ad;border-radius:1.5em;background:linear-gradient(#ffab23,#ff7928);box-shadow:inset 0 .11em #fff7c0,0 .14em #8a2045;color:#4b1548;min-height:39px;gap:.32em;padding:.35em .76em}
+#myTown b{background:#7d2c53;color:#fff4b7;padding:.16em .37em;border-radius:1em;font-size:.81em}
+#myTown svg,#cityClaim svg:first-child,.openShelf svg:first-child{width:1.42em;height:1.42em}
+#cityClaim svg:last-child,.openShelf svg:last-child{transform:rotate(90deg);height:.78em}
+#cityClaim{font-size:.77em;padding:.29em .84em;margin:.2em auto .6em;min-height:35px}
+#cityClaim small{display:block;font-size:.89em}
+.midnight[data-mode=won] #cityClaim{position:absolute;right:var(--right);top:calc(var(--top) + var(--s)*1.12);font-size:clamp(13px,1.9vmin,22px)}
+[data-mode=town] nav{display:none}
+#town{position:absolute;inset:0;display:grid;grid-template-columns:1fr clamp(330px,34vw,720px);font-size:clamp(16px,min(2.4vh,1.64vw),34px);line-height:1.17}
+#exhibit{position:relative;display:grid;justify-items:center;min-height:0;align-items:start;background:linear-gradient(#08194766,transparent 25%,transparent 73%,#06174cbc)}
+#townBack{position:absolute;left:var(--left);top:var(--top)}
+#townTitle{font-size:clamp(20px,4.7vmin,56px);margin:var(--top) 0 0;padding-top:.12em;text-align:center;line-height:1.1;max-width:72%;color:#ffe874;text-shadow:0 .09em #8a2651,0 .21em .45em #1d0565;-webkit-text-stroke:.16em #0d2568;paint-order:stroke fill}
+#caption{position:absolute;bottom:var(--top);max-width:95%;text-align:center;border-radius:1.5em;padding:.47em 1em;color:#fff2b0;box-shadow:0 .12em #00076677;background:#092366d9;border:1px solid #7dddfeb0}
+#townPanel{display:flex;flex-direction:column;justify-content:center;gap:1.5em;padding:max(1.25em,env(safe-area-inset-top)) max(1.04em,env(safe-area-inset-right)) max(1.25em,env(safe-area-inset-bottom));border-left:.15em solid #7bdeff;background:linear-gradient(153deg,#0f95f9 0%,#0456bc 33%,#21248f 100%);box-shadow:-.55em 0 2em #0819547a;min-height:0;touch-action:pan-y;overflow:auto;text-align:center}
+#townTabs{display:flex;align-items:center;justify-content:space-evenly;border-radius:2em;padding:.24em;background:#002f8b;box-shadow:inset 0 .1em #09215f,0 .06em #65caff}
+#townTabs button{flex:1;font-size:.88em;border:0;background:transparent;padding:.69em .41em;border-radius:1.4em}
+#townPanel button[aria-pressed=true]{color:#522045;background:linear-gradient(#fff68b,#ffae1a);box-shadow:inset 0 0 0 .125em #fffdba,0 .16em #b5560b}
+#townBody{display:grid;gap:1.3em}
+.townStat{display:flex;gap:.34em;justify-content:center;align-items:center;text-shadow:0 .1em #131d62}
+.townStat svg{height:1.6em;width:1.6em}
+.townStat span{margin-left:1em;color:#fff286}
+.milestones{display:flex;justify-content:space-around;position:relative}
+.milestones:before{content:'';position:absolute;inset:1.03em 10% auto;height:.32em;background:#0f3180;box-shadow:0 .08em #8dcbff}
+.milestones div{position:relative;display:grid;flex:1;justify-items:center;gap:.56em;color:#b9e2ff;font-size:.8em}
+.milestones .lit{color:white}
+.milestones i{display:grid;place-items:center;font-style:normal;font-size:1.32em;border-radius:50%;width:2.29em;height:2.29em;background:linear-gradient(#18429c,#102461);border:.12em solid #86ceff}
+.milestones .lit i{color:#5d2411;background:linear-gradient(#fff689,#ff9a00);border-color:#fff8bb;box-shadow:0 0 1.24em #ffb33494}
+.openShelf{justify-self:center;font-size:.94em;min-height:2.7em;background:linear-gradient(#724ed7,#5127b9);border-color:#bcabff;box-shadow:inset 0 .09em #ebdbff,0 .16em #281279;color:#fff}
+#townHint{color:#d8f6ff;font-size:.92em;line-height:1.28;margin:0 auto 1.34em;max-width:24em;text-wrap:balance}
+#townAction{min-height:44px;font-size:1.29em;margin:0 auto;padding:.54em 1.52em}
+.shelf,.outfits{display:grid;gap:.57em}
+.shelf>div{display:grid;grid-template-columns:1.74fr repeat(4,1fr);align-items:center;gap:.38em}
+.shelf strong{font-size:.84em;text-align:left}
+.shelf button,.outfits button{background:#0329759e;border:.12em solid #529dfc;min-height:2.65em;border-radius:.86em}
+.shelf button{font-size:1.04em;color:#bddbff}
+.shelf button svg{height:1.52em;width:1.52em}
+.outfits{grid-template-columns:1fr 1fr}
+.outfits button{gap:.3em;font-size:.85em;min-height:3.26em;padding:.3em}
+.outfits small{display:flex;align-items:center;gap:.12em}
+.outfits i{width:.9em;height:.9em;border-radius:50%;background:#ff2932;border:1.5px solid white}
+.outfits button:nth-child(2) i{background:#0cd692}
+.outfits button:nth-child(3) i{background:#54bdff}
+.outfits button:nth-child(4) i{background:#c96c24}
+.outfits button:nth-child(5) i{background:#0c194e}
+.outfits button:nth-child(6) i{background:#fbb820}
+@media (max-aspect-ratio:6/5){
+ #town{grid-template-columns:1fr;grid-template-rows:1fr clamp(290px,43dvh,575px);font-size:clamp(14px,min(4.3vw,2.1vh),26px)}
+ #townPanel{border-left:0;border-top:.15em solid #8ce2ff;padding:.78em max(1em,5vw) max(.85em,env(safe-area-inset-bottom));gap:1em}
+ #townBody{gap:.85em}
+ #townHint{margin-bottom:.65em}
+ #townTitle{font-size:clamp(17px,5.25vw,40px);margin-top:calc(var(--top) + .36em)}
+ #caption{bottom:.8em;font-size:.93em}
+}
+@media (max-aspect-ratio:1/1){
+ .midnight[data-mode=won] #cityClaim{position:static;font-size:12px;margin:0 auto .24em;line-height:1;min-height:30px}
+ .midnight[data-mode=won] #cityClaim span{display:flex;align-items:center;gap:.37em}
+ .midnight[data-mode=won] #cityClaim small{font-size:.96em}
+ #options{gap:.42em}
+ #myTown,#calm{font-size:clamp(12px,3.55vw,18px);padding:.38em .6em}
+}
+@media(max-height:560px) and (min-aspect-ratio:6/5){
+ #town{grid-template-columns:1fr min(48vw,365px);font-size:clamp(13px,3.7vh,16px)}
+ #townPanel{gap:.74em;padding:.52em .67em}
+ #townBody{gap:.65em}
+ #townTabs button{padding:.51em .2em}
+ #townHint{margin-bottom:.4em;font-size:.83em}
+ #townAction{min-height:36px;font-size:1.16em;padding:.38em 1em}
+ #townBack{height:36px;width:36px;font-size:20px;top:10px;left:10px}
+ #townTitle{font-size:17px}
+ .midnight[data-mode=won] #cityClaim{position:static;grid-column:2;grid-row:1;min-height:29px;font-size:11px;margin:0;justify-self:start}
+ #caption{font-size:12px;padding:.47em .69em}
+}
+@media(max-height:640px) and (max-aspect-ratio:6/5){
+ #townPanel{gap:.62em}
+ .shelf,.outfits,#townBody{gap:.45em}
+ #townHint{font-size:13px;margin-bottom:.5em}
+ #townAction{font-size:1.2em;min-height:39px;padding:.35em 1em}
+}
+
+
+/* Leave the band around the faces clear on short phones. */
+@media(max-height:680px) and (max-aspect-ratio:1/1){
+ .midnight[data-mode=won] #details{order:10;gap:.45em;margin-top:3px}
+ .midnight[data-mode=won] #copyTrack{min-height:27px;font-size:12px}
+ .midnight[data-mode=won] #buildInfo{font-size:10px}
+ .midnight[data-mode=won] #haul{margin-bottom:3px;column-gap:4px;line-height:1.04}
+ .midnight[data-mode=won] #haul div{padding:.17em .44em}
+ .midnight[data-mode=won] #haul .itinerary{font-size:10px;letter-spacing:-.026em}
+ .midnight[data-mode=won] #haul span+span{margin-left:.22em}
+ .midnight[data-mode=won] #cityClaim{font-size:11px;max-width:95vw}
+ .midnight[data-mode=won] #cityClaim span{display:block}
+ .midnight[data-mode=won] nav{top:max(3px,env(safe-area-inset-top))}
+ .midnight[data-mode=won] #speaker{--s:36px;min-width:36px;min-height:36px}
+ .midnight[data-mode=won] h2{margin-bottom:9px}
+ .midnight[data-mode=won] .bonuses span{font-size:10px;padding:.18em .29em}
+ .midnight[data-mode=won] .panel{padding-bottom:max(4px,env(safe-area-inset-bottom))}
+}
+@media(min-aspect-ratio:1/1) and (max-height:560px){
+ .midnight[data-mode=won] #cityClaim{max-width:calc(100% - var(--s) - 6px);line-height:1.05}
+ .midnight[data-mode=won] #cityClaim span{min-width:0}
+}
+@media(min-aspect-ratio:3/2) and (max-height:430px){
+ .midnight[data-mode=won] #mission{justify-self:end;width:calc(50vw - 32vh);margin-right:1.55vw}
+ .midnight[data-mode=won] .invite{font-size:13px;padding:.32em .45em}
+ .midnight[data-mode=won] .invite small{font-size:11px}
+ .midnight[data-mode=won] .bonuses{font-size:10px;gap:.22em}
+ .midnight[data-mode=won] .bonuses span{padding:.23em .38em}
+}

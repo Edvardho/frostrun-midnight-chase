@@ -1,0 +1,75 @@
+/* Race selection and replays */
+.version{position:absolute;bottom:max(9px,env(safe-area-inset-bottom));right:var(--right);font-size:clamp(11px,1.52vmin,16px);color:#e6f4ff;text-shadow:0 1px 3px #00154d,0 0 7px #031b58}
+#tracks{margin-top:clamp(12px,2.4vh,24px);width:auto;height:auto;min-height:44px;padding:.56em 1.05em;gap:.45em;font-size:clamp(15px,2.28vmin,28px);line-height:1.04;border-radius:1.25em;border-width:2px;text-shadow:0 .09em #0844a7}
+#tracks svg{width:1.38em;height:1.38em}
+#tracks~.keys,#tracks~.touch{margin-top:clamp(12px,3.2vh,36px)}
+[data-mode="tracks"] nav,[data-mode="error"] nav,[data-mode="unsupported"] nav{display:none}
+#trackEntry{display:grid;justify-items:center;gap:.42em}
+#trackEntry label{font-size:.87em}
+#trackInput{appearance:none;min-width:0;width:8.1em;background:#092462;color:#ffef83;border:.08em solid #76cbff;box-shadow:inset 0 .11em .2em #02103990;border-radius:.42em;letter-spacing:.15em;font:900 1.53em Nunito,Arial,sans-serif;text-align:center;padding:.1em 0 .1em .15em;user-select:text;-webkit-user-select:text;touch-action:manipulation;caret-color:white}
+#trackInput::placeholder{color:#8cb5e3}
+#trackInput:focus{outline:.08em solid #ffe57e;outline-offset:.04em}
+#trackEntry p{margin:0;color:#ffe77f;font-size:.81em}
+#trackEntry .secondary{margin:0;padding:0 .45em}
+#trackEntry span{margin-left:.3em;color:#ffed75}
+#choices,#details{display:flex;align-items:center;justify-content:center}
+#choices{gap:.65em}
+#choices button,#recent{min-height:44px}
+#choices .secondary{margin:.12em 0 0;padding:.28em .55em}
+#choices #alternate{border-radius:1em;background:#00379290;border:1px solid #6acafdbb}
+#details{flex-direction:column;gap:.06em;margin-bottom:.3em}
+#copyTrack{display:flex;gap:.35em;color:white;padding:.28em .82em;border:1.5px solid #59bfff;border-radius:1.22em;background:#051e6399;min-height:44px;font-size:.86em;line-height:1.1}
+#trackCode{font-weight:900;color:#ffe564;letter-spacing:.05em}
+#copyTrack svg{color:#bcecff}
+#buildInfo{font-size:max(12px,.64em);color:#d5ecff}
+[data-mode="won"] #details{flex-direction:row;gap:.5em}
+[data-mode="won"] #copyTrack{font-size:.69em}
+[data-mode="won"] #choices{font-size:1.01em;gap:.28em}
+[data-mode="won"] #choices button{background:#03195599;border:1px solid #9accff85;border-radius:1.4em;padding:.35em 1em;text-shadow:0 2px #00154f}
+[data-mode="won"] #buildInfo{color:white}
+main:is([data-mode="paused"],[data-mode="lost"]) .panel{width:min(90vw,20.5em)}
+main:is([data-mode="paused"],[data-mode="lost"],[data-mode="error"],[data-mode="tracks"]) #action{min-height:44px}
+#hud.protected .hearts{border-color:#baffff;background:linear-gradient(#078acf,#0641a0);box-shadow:0 0 .5em #83ffff,inset 0 0 .25em #7ffaff}
+/* Separate recovery overlay keeps the score, race object and previous screen intact. */
+#recovery{position:absolute;inset:0;display:grid;place-items:center;z-index:5;background:#051d60e6}
+#recovery h2{font-size:1.19em}
+#recoverMessage{font-size:.88em;margin:.4em 0 .92em}
+#recoverAction:disabled{filter:grayscale(.85);cursor:wait}
+#recoverHome,#recoverAction{min-height:44px}
+#cue{max-width:96vw;white-space:normal}
+@media (max-aspect-ratio:1/1){
+  #tracks{font-size:clamp(15px,4.2vw,24px);margin-top:1.95vh}
+  #tracks~.keys,#tracks~.touch{margin-top:2vh}
+  .version{left:0;right:0;text-align:center;bottom:max(.9vh,env(safe-area-inset-bottom))}
+  .start{bottom:max(5.8vh,env(safe-area-inset-bottom))}
+  [data-mode="won"] .panel{padding-top:max(8.7vh,env(safe-area-inset-top));padding-bottom:max(4vh,env(safe-area-inset-bottom))}
+  [data-mode="won"] #copyTrack{font-size:max(14px,.78em)}
+  [data-mode="won"] #details{gap:.32em}
+  #trackInput{width:min(72vw,8em)}
+}
+@media(max-height:570px){
+  #tracks{font-size:14px;padding:.25em .86em;margin-top:10px}
+  #tracks~.keys,#tracks~.touch{margin-top:10px}
+  #how,#speaker,#hold,#closeHelp{min-width:44px;min-height:44px}
+  main:is([data-mode="paused"],[data-mode="lost"],[data-mode="tracks"],[data-mode="error"]) .panel,#recovery .panel{font-size:clamp(15px,4.5vh,20px);padding:.66em 1.1em;width:min(92vw,24em)}
+  #details{flex-direction:row;gap:.44em;margin:0}
+  #choices .secondary,#copyTrack{font-size:14px}
+  #choices .secondary{padding:.26em .4em}
+  #action{margin:.32em 0}
+  #trackEntry{gap:.24em}
+  [data-mode="won"] .panel{padding-top:2vh;padding-bottom:1vh}
+  [data-mode="won"] #action{font-size:max(17px,4.8vh);min-height:44px}
+  [data-mode="won"] #copyTrack,[data-mode="won"] #choices .secondary{font-size:14px}
+}
+@media(max-height:570px) and (min-aspect-ratio:1/1){
+  .start{top:52%}
+  h1{margin-bottom:3.3vh}
+  #start{min-height:44px}
+}
+@media(max-height:400px) and (min-aspect-ratio:1/1){
+  [data-mode="won"] #details{position:absolute;top:var(--top);left:var(--left);flex-direction:column;gap:.18em}
+  [data-mode="won"] #action{margin:auto 0 .42em}
+  [data-mode="won"] #choices{margin-bottom:1.5vh}
+  [data-mode="won"] #result{margin:0}
+  #tracks~.keys,#tracks~.touch{font-size:12px}
+}
